@@ -1,0 +1,17 @@
+# IntelliJ IDEA
+.idea/
+*.iml
+
+# Java
+target/
+*.class
+
+# Node
+node_modules/
+dist/
+build/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
