@@ -2,7 +2,7 @@
 
 Aplicación web Full Stack para organizar y administrar tareas personales. El proyecto separa el frontend del backend y utiliza una API REST para intercambiar información.
 
-> Estado: en planificación / desarrollo inicial.
+> Estado: desarrollo inicial.
 
 ## Stack tecnológico
 
