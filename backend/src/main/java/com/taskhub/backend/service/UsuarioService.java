@@ -10,8 +10,10 @@ import com.taskhub.backend.repository.PrioridadRepository;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import com.taskhub.backend.exception.EmailDuplicadoException;
 
 import java.util.List;
+import java.util.Locale;
 
 @Service
 public class UsuarioService {
@@ -35,8 +37,10 @@ public class UsuarioService {
     @Transactional
     public Usuario registrarUsuario(String nombre, String email, String password) {
 
+        email = email.trim().toLowerCase();
+
         if(usuarioRepository.existsByEmail(email)) {
-            throw new IllegalArgumentException("El correo electronico ya está registrado");
+            throw new EmailDuplicadoException("El correo electronico ya está registrado");
         }
 
         // Creamos el usuario

@@ -8,6 +8,7 @@ import com.taskhub.backend.service.UsuarioService;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
 import java.util.List;
 
@@ -37,7 +38,7 @@ public class UsuarioController {
     // Registrar usuario
     @PostMapping
     public ResponseEntity<UsuarioResponse> registrarUsuario(
-            @RequestBody UsuarioRegistroRequest request) {
+            @Valid @RequestBody UsuarioRegistroRequest request) {
 
         Usuario usuario = usuarioService.registrarUsuario(
                 request.nombre(),
