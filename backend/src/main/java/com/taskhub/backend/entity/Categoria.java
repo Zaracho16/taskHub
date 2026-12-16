@@ -4,7 +4,7 @@ package com.taskhub.backend.entity;
 import jakarta.persistence.*;
 
 @Entity
-@Table(name = "Categoria")
+@Table(name = "categoria")
 
 public class Categoria {
 
@@ -35,7 +35,7 @@ public class Categoria {
         return nombre;
     }
 
-    public void setNombre(String Nombre) {
+    public void setNombre(String nombre) {
         this.nombre = nombre;
     }
 
