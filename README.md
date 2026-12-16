@@ -1,4 +1,4 @@
-# Control de Tareas
+# taskhub
 
 Aplicación web Full Stack para organizar y administrar tareas personales. El proyecto separa el frontend del backend y utiliza una API REST para intercambiar información.
 
@@ -24,7 +24,6 @@ Aplicación web Full Stack para organizar y administrar tareas personales. El pr
 
 ### Base de datos
 - **PostgreSQL** — base de datos relacional.
-- **Flyway** — migraciones y versionado del esquema.
 
 ### Herramientas
 - IntelliJ IDEA
@@ -66,7 +65,7 @@ El frontend no accede directamente a la base de datos. Las solicitudes pasan por
 ## Estructura del repositorio
 
 ```text
-control-de-tareas/
+taskhub/
 ├── frontend/
 │   └── src/
 │       ├── components/
@@ -77,7 +76,7 @@ control-de-tareas/
 │       ├── types/
 │       └── assets/
 ├── backend/
-│   └── src/main/java/com/controltareas/
+│   └── src/main/java/com/taskhub/
 │       ├── config/
 │       ├── controller/
 │       ├── dto/
