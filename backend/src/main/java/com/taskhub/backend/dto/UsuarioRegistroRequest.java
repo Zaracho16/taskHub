@@ -1,6 +1,23 @@
 
 package com.taskhub.backend.dto;
 
-public record UsuarioRegistroRequest(String nombre, String email, String password) {
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+public record UsuarioRegistroRequest(
+    @NotBlank(message = "El nombre es obligatorio")
+    @Size(max = 100, message = "EL nombre no puede superar los 100 caracteres")
+    String nombre,
+
+    @NotBlank(message = "El correo es obligatorio")
+    @Email(message = "El mail debe tener un formato valido")
+    @Size(max = 150, message = "El email no puede superar los 150 caracteres")
+    String email,
+
+    @NotBlank(message = "La contraseña es obligatoria")
+    @Size(min = 8, max = 70, message = "La contraseña debe tener entre 8 y 70")
+    String password
+) {
 
 }
