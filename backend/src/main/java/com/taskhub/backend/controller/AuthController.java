@@ -2,10 +2,9 @@
 package com.taskhub.backend.controller;
 
 import com.taskhub.backend.dto.LoginRequest;
-import com.taskhub.backend.dto.UsuarioResponse;
+import com.taskhub.backend.dto.LoginResponse;
 import com.taskhub.backend.service.AuthService;
 import org.springframework.web.bind.annotation.*;
-import com.taskhub.backend.entity.Usuario;
 
 @RestController
 @RequestMapping("/api/auth")
@@ -18,17 +17,11 @@ public class AuthController {
     }
 
     @PostMapping("/login")
-    public UsuarioResponse iniciarSesion(@RequestBody LoginRequest request) {
+    public LoginResponse iniciarSesion(@RequestBody LoginRequest request) {
 
-        Usuario usuario = authService.iniciarSesion(
+        return authService.iniciarSesion(
                 request.email(),
                 request.password()
-        );
-
-        return new UsuarioResponse(
-                usuario.getId(),
-                usuario.getNombre(),
-                usuario.getEmail()
         );
 
     }
